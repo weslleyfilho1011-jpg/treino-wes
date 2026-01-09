@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Treino - Decatlo Weslley</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #1a1a2e;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --gold: #f1c40f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+        }
+        
+        .header::after {
+            content: "🏆";
+            font-size: 3rem;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--gold), var(--warning));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(241, 196, 15, 0.3);
+        }
+        
+        .header h2 {
+            color: var(--accent);
+            font-weight: 300;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .athlete-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .info-card {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+        }
+        
+        /* PHILOSOPHY SECTION */
+        .philosophy {
+            background: rgba(231, 76, 60, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .philosophy h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* WEEK GRID */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .day-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .day-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .day-header {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light);
+            border-bottom: 2px solid;
+        }
+        
+        .monday { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .tuesday { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .wednesday { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .thursday { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        .friday { background: linear-gradient(135deg, #f39c12, #d35400); }
+        .saturday { background: linear-gradient(135deg, #34495e, #2c3e50); }
+        .sunday { background: linear-gradient(135deg, #7f8c8d, #95a5a6); }
+        
+        .workout-content {
+            padding: 20px;
+        }
+        
+        .workout-phase {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .phase-title {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .exercise-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+        
+        .exercise-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .exercise-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .exercise-icon {
+            color: var(--accent);
+            min-width: 25px;
+        }
+        
+        /* PERIODIZATION */
+        .periodization {
+            margin: 50px 0;
+            background: rgba(155, 89, 182, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #9b59b6;
+        }
+        
+        .phase-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .phase-card {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 5px solid;
+        }
+        
+        .phase-1 { border-color: #3498db; }
+        .phase-2 { border-color: #e74c3c; }
+        .phase-3 { border-color: #f39c12; }
+        .phase-4 { border-color: #2ecc71; }
+        
+        /* ESSENTIAL EXERCISES */
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0 40px;
+        }
+        
+        .exercise-card {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .exercise-card:hover {
+            background: rgba(52, 152, 219, 0.2);
+            transform: scale(1.05);
+        }
+        
+        /* WARNING SECTION */
+        .warning-box {
+            background: rgba(231, 76, 60, 0.2);
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning-box::before {
+            content: "⚠️";
+            font-size: 4rem;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            opacity: 0.3;
+        }
+        
+        /* GOALS */
+        .goals-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+        
+        .goal-card {
+            flex: 1;
+            min-width: 250px;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(39, 174, 96, 0.2));
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #2ecc71;
+        }
+        
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .motivation {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .week-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+        
+        /* PRINT STYLES */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            
+            .day-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🏃‍♂️ PLANO DE TREINO PARA DECATLO</h1>
+            <h2>Weslley - 17 anos | Atleta Estudante</h2>
+            
+            <div class="athlete-info">
+                <div class="info-card">
+                    <strong>🏅 Especialidade:</strong> Decatlo
+                </div>
+                <div class="info-card">
+                    <strong>⏰ Tempo de Treino:</strong> 1h30-2h/dia
+                </div>
+                <div class="info-card">
+                    <strong>🎯 Objetivo:</strong> Desenvolvimento Técnico
+                </div>
+                <div class="info-card">
+                    <strong>📅 Rotina:</strong> Escola + Concurso + Treino
+                </div>
+            </div>
+        </header>
+
+        <!-- PHILOSOPHY -->
+        <section class="philosophy">
+            <h3>🎯 FILOSOFIA DO TREINO</h3>
+            <p>Treino adaptado para atleta estudante com tempo limitado. Foco em <strong>eficiência máxima</strong>, <strong>transferência de habilidades</strong> e <strong>técnica especializada</strong>. Priorize qualidade sobre quantidade.</p>
+            <p><strong>Princípio Chave:</strong> Cada minuto de treino deve ter propósito claro e transferência direta para as provas do decatlo.</p>
+        </section>
+
+        <!-- WEEKLY TRAINING GRID -->
+        <section>
+            <h3 style="text-align: center; color: var(--gold); margin: 30px 0; font-size: 2rem;">📅 PLANO SEMANAL DE TREINOS</h3>
+            
+            <div class="week-grid">
+                <!-- SEGUNDA -->
+                <div class="day-card">
+                    <div class="day-header monday">SEGUNDA | 1h30</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🎯 FOCO: Velocidade + Salto em Distância</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🔥</span> <strong>Aquecimento (15min):</strong> Trote + Alongamento dinâmico + Educativos</li>
+                                <li><span class="exercise-icon">⚡</span> <strong>100m:</strong> 4-6 repetições (recuperação completa)</li>
+                                <li><span class="exercise-icon">🦘</span> <strong>Salto Distância:</strong> 6-8 abordagens técnicas</li>
+                                <li><span class="exercise-icon">🧘</span> <strong>Volta Calma:</strong> Alongamento focalizado</li>
+                            </ul>
+                        </div>
+                        <div class="workout-phase">
+                            <div class="phase-title">💪 MUSCULAÇÃO (pós-treino)</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🦵</span> Agachamento: 4x8-10</li>
+                                <li><span class="exercise-icon">🏋️</span> Levantamento Terra: 3x6</li>
+                                <li><span class="exercise-icon">🤸</span> Core rotacional: 3x15</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TERÇA -->
+                <div class="day-card">
+                    <div class="day-header tuesday">TERÇA | 2h</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🎯 FOCO: Arremesso de Peso + Disco</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🔥</span> <strong>Aquecimento (20min):</strong> Mobilidade + Core + Medicine ball</li>
+                                <li><span class="exercise-icon">⚖️</span> <strong>Peso:</strong> 20-25 arremessos técnicos</li>
+                                <li><span class="exercise-icon">🌀</span> <strong>Disco:</strong> 15-20 giros e lançamentos</li>
+                                <li><span class="exercise-icon">💨</span> <strong>Força Rotacional:</strong> Exercícios específicos</li>
+                            </ul>
+                        </div>
+                        <div class="workout-phase">
+                            <div class="phase-title">💪 MUSCULAÇÃO</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🏋️</span> Supino: 4x8-10</li>
+                                <li><span class="exercise-icon">💪</span> Desenvolvimento: 3x10</li>
+                                <li><span class="exercise-icon">🤸</span> Pliometria: 4x8 saltos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUARTA -->
+                <div class="day-card">
+                    <div class="day-header wednesday">QUARTA | 1h30</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🎯 FOCO: Velocidade + Barreiras</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🔥</span> <strong>Aquecimento (15min):</strong> Similar à segunda</li>
+                                <li><span class="exercise-icon">⚡</span> <strong>100m:</strong> 4-6 repetições em subida (se possível)</li>
+                                <li><span class="exercise-icon">🏃</span> <strong>110m c/ Barreiras:</strong> Técnica 3 passadas (6-8 repetições)</li>
+                                <li><span class="exercise-icon">🦘</span> <strong>Salto Distância:</strong> Correções técnicas</li>
+                            </ul>
+                        </div>
+                        <div class="workout-phase">
+                            <div class="phase-title">💪 MUSCULAÇÃO</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🦵</span> Agachamento: 3x10</li>
+                                <li><span class="exercise-icon">🏃</span> Afundo: 3x12 cada perna</li>
+                                <li><span class="exercise-icon">🤸</span> Core completo: 3 circuitos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUINTA -->
+                <div class="day-card">
+                    <div class="day-header thursday">QUINTA | 2h</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🎯 FOCO: Dardo + Resistência</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🔥</span> <strong>Aquecimento (20min):</strong> Mobilidade ombros + core</li>
+                                <li><span class="exercise-icon">🎯</span> <strong>Dardo:</strong> 20-25 lançamentos técnicos</li>
+                                <li><span class="exercise-icon">🏃</span> <strong>400m:</strong> 3-4 repetições (recuperação 3-4min)</li>
+                                <li><span class="exercise-icon">🔄</span> <strong>Ritmo de Prova:</strong> Distribuição de energia</li>
+                            </ul>
+                        </div>
+                        <div class="workout-phase">
+                            <div class="phase-title">💪 MUSCULAÇÃO</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🏋️</span> Supino: 4x8</li>
+                                <li><span class="exercise-icon">💪</span> Remada: 3x10</li>
+                                <li><span class="exercise-icon">🤸</span> Pliometria avançada</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEXTA -->
+                <div class="day-card">
+                    <div class="day-header friday">SEXTA | 2h</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🎯 FOCO: Saltos Verticais</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🔥</span> <strong>Aquecimento (20min):</strong> Pliometria leve + ativação</li>
+                                <li><span class="exercise-icon">📏</span> <strong>Salto em Altura:</strong> Fosbury Flop (8-12 abordagens)</li>
+                                <li><span class="exercise-icon">🏃</span> <strong>110m c/ Barreiras:</strong> Ritmo entre barreiras</li>
+                                <li><span class="exercise-icon">🏌️</span> <strong>Salto com Vara:</strong> Exercícios educativos (se disponível)</li>
+                            </ul>
+                        </div>
+                        <div class="workout-phase">
+                            <div class="phase-title">💪 MUSCULAÇÃO LEVE</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🦵</span> Agachamento frontal: 3x8</li>
+                                <li><span class="exercise-icon">🤸</span> Mobilidade + estabilidade</li>
+                                <li><span class="exercise-icon">🧘</span> Alongamento profundo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SÁBADO -->
+                <div class="day-card">
+                    <div class="day-header saturday">SÁBADO | 1h30</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🎯 FOCO: Resistência + Técnica</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🏃</span> <strong>1500m Específico:</strong></li>
+                                <li style="margin-left: 20px;">• 1x800m ritmo prova</li>
+                                <li style="margin-left: 20px;">• 2x400m mais rápido</li>
+                                <li style="margin-left: 20px;">• 4x200m recuperação ativa</li>
+                                <li><span class="exercise-icon">🎯</span> <strong>Técnica Específica:</strong> Prova que precisa melhorar</li>
+                                <li><span class="exercise-icon">🧘</span> <strong>Alongamento Recuperativo:</strong> 15-20min</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOMINGO -->
+                <div class="day-card">
+                    <div class="day-header sunday">DOMINGO | DESCANSO</div>
+                    <div class="workout-content">
+                        <div class="workout-phase">
+                            <div class="phase-title">🔄 DESCANSO ATIVO OBRIGATÓRIO</div>
+                            <ul class="exercise-list">
+                                <li><span class="exercise-icon">🚶</span> <strong>Caminhada Leve:</strong> 20-30min</li>
+                                <li><span class="exercise-icon">🧘</span> <strong>Alongamento Geral:</strong> 15min</li>
+                                <li><span class="exercise-icon">💧</span> <strong>Hidratação:</strong> Água abundante</li>
+                                <li><span class="exercise-icon">🥗</span> <strong>Nutrição:</strong> Reposição de nutrientes</li>
+                                <li><span class="exercise-icon">📋</span> <strong>Planejamento:</strong> Semana seguinte</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERIODIZATION -->
+        <section class="periodization">
+            <h3>📈 PERIODIZAÇÃO MENSAL (6 MESES)</h3>
+            
+            <div class="phase-cards">
+                <div class="phase-card phase-1">
+                    <h4>📅 FASE 1-2: Base Técnica</h4>
+                    <p>Ênfase na execução correta, cargas moderadas, correção de erros, vídeo análise.</p>
+                </div>
+                
+                <div class="phase-card phase-2">
+                    <h4>📅 FASE 3-4: Especificação</h4>
+                    <p>Aumento progressivo da intensidade, simulações de competição, trabalho de ritmo.</p>
+                </div>
+                
+                <div class="phase-card phase-3">
+                    <h4>📅 FASE 5: Afinação</h4>
+                    <p>Redução de volume, manutenção de intensidade, foco mental, visualização.</p>
+                </div>
+                
+                <div class="phase-card phase-4">
+                    <h4>📅 FASE 6: Competição</h4>
+                    <p>Simulação completa ou testes parciais, avaliação, ajustes finais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESSENTIAL EXERCISES -->
+        <section>
+            <h3 style="color: var(--accent); margin: 40px 0 20px; text-align: center;">💪 EXERCÍCIOS ESSENCIAIS PARA DECATLO</h3>
+            
+            <div class="exercises-grid">
+                <div class="exercise-card">
+                    <h4>🦵 Agachamento</h4>
+                    <p>Força geral membros inferiores</p>
+                </div>
+                <div class="exercise-card">
+                    <h4>🏋️ Levantamento Terra</h4>
+                    <p>Potência cadeia posterior</p>
+                </div>
+                <div class="exercise-card">
+                    <h4>💪 Supino</h4>
+                    <p>Para arremessos</p>
+                </div>
+                <div class="exercise-card">
+                    <h4>🏃 Desenvolvimento</h4>
+                    <p>Ombros para dardo/disco</p>
+                </div>
+                <div class="exercise-card">
+                    <h4>🦘 Pliometria</h4>
+                    <p>Potência explosiva</p>
+                </div>
+                <div class="exercise-card">
+                    <h4>🤸 Core Completo</h4>
+                    <p>Estabilidade e rotação</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WARNING SECTION -->
+        <div class="warning-box">
+            <h3>⚠️ SINAIS DE ALERTA - AJUSTE IMEDIATO</h3>
+            <p>Reduza intensidade se notar:</p>
+            <ul style="margin: 15px 0 0 25px;">
+                <li>💤 Sono piorando consistentemente</li>
+                <li>📚 Notas caindo no técnico</li>
+                <li>🤕 Lesões persistentes (dor > 3 dias)</li>
+                <li>😞 Falta de motivação crônica</li>
+                <li>🤒 Doenças frequentes</li>
+            </ul>
+        </div>
+
+        <!-- GOALS -->
+        <section>
+            <h3 style="color: var(--success); margin: 40px 0 20px; text-align: center;">🎯 METAS REALISTAS - 6 MESES</h3>
+            
+            <div class="goals-container">
+                <div class="goal-card">
+                    <h4>🏅 Técnica</h4>
+                    <p>Dominar 8 das 10 provas</p>
+                </div>
+                <div class="goal-card">
+                    <h4>📈 Performance</h4>
+                    <p>Melhorar 15% no conjunto</p>
+                </div>
+                <div class="goal-card">
+                    <h4>✅ Consistência</h4>
+                    <p>Treinar 80% dos dias planejados</p>
+                </div>
+                <div class="goal-card">
+                    <h4>💚 Saúde</h4>
+                    <p>Zero lesões graves</p>
+                </div>
+                <div class="goal-card">
+                    <h4>⚖️ Equilíbrio</h4>
+                    <p>Manter notas e estudo</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="motivation">
+                "Decatlo é uma maratona, não um sprint - consistência supera intensidade esporádica!"
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <h4>📋 DIÁRIO DE TREINO ESSENCIAL</h4>
+                <p>Registre diariamente: Sono | Energia | Dor/desconforto | Melhor momento | Erros a corrigir</p>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 10px;">
+                <h4>🔧 PLANO B (para semanas pesadas)</h4>
+                <p><strong>Treino mínimo de manutenção (30-45min):</strong></p>
+                <p>Aquecimento rápido + Exercício composto principal + Sprints curtos (8x50m) + Alongamento</p>
+            </div>
+            
+            <p style="margin-top: 40px; color: rgba(255,255,255,0.5);">
+                Plano personalizado para Weslley | Atualizado: Fevereiro 2024
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Adiciona interatividade básica
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adiciona animação aos cards ao carregar
+            const cards = document.querySelectorAll('.day-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+            
+            // Adiciona impressão com Ctrl+P
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'p') {
+                    e.preventDefault();
+                    alert('Dica: Use "Salvar como PDF" para ter uma versão impressa do seu plano!');
+                }
+            });
+            
+            // Alternância de cores para dias de treino
+            const dayHeaders = document.querySelectorAll('.day-header');
+            dayHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    this.classList.toggle('highlighted');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
